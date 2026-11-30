@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Kit - Sistema de Gestión de Rescates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Navegación -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a class="navbar__brand" href="index.html">Control de Rescate</a>
+      <nav aria-label="Principal">
+        <ul class="navbar__menu">
+          <li><a class="navbar__link" href="#botones" aria-current="page">Botones</a></li>
+          <li><a class="navbar__link" href="#formularios">Formularios</a></li>
+          <li><a class="navbar__link" href="#tarjetas">Tarjetas</a></li>
+          <li><a class="navbar__link" href="#badges">Badges</a></li>
+          <li><a class="navbar__link" href="#tabla">Tabla</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <section class="section">
+      <h1>UI Kit del sistema de gestión de rescates</h1>
+      <p class="text-muted">Componentes reutilizables en CSS3 puro: botones, formularios, tarjetas y badges.</p>
+    </section>
+
+    <!-- Botones -->
+    <section class="section" id="botones">
+      <h2 class="section__title">Botones</h2>
+      <div class="stack">
+        <button class="btn btn--primary" type="button">Reportar rescate</button>
+        <button class="btn btn--secondary" type="button">Ver detalle</button>
+        <button class="btn btn--danger" type="button">Cancelar caso</button>
+        <button class="btn btn--primary" type="button" disabled>Deshabilitado</button>
+      </div>
+      <p class="text-muted mt-2">Pasa el cursor o navega con Tab para ver los estados :hover y :focus.</p>
+    </section>
+
+    <!-- Formularios -->
+    <section class="section" id="formularios">
+      <h2 class="section__title">Formularios</h2>
+      <form class="form" action="#" method="post">
+        <div class="form__group">
+          <label class="form__label" for="nombre">Nombre del animal</label>
+          <input class="form__control" type="text" id="nombre" name="nombre" placeholder="Ej: Luna" required>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="especie">Especie</label>
+          <select class="form__control" id="especie" name="especie">
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="ave">Ave</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="urgencia">Urgencia</label>
+          <select class="form__control" id="urgencia" name="urgencia" aria-describedby="urgencia-ayuda">
+            <option value="alta">Alta</option>
+            <option value="media" selected>Media</option>
+            <option value="baja">Baja</option>
+          </select>
+          <span class="form__hint" id="urgencia-ayuda">Alta: riesgo inmediato para el animal.</span>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="ubicacion">Ubicación (campo con error)</label>
+          <input class="form__control" type="text" id="ubicacion" name="ubicacion" aria-invalid="true" aria-describedby="ubicacion-error">
+          <span class="form__error" id="ubicacion-error">Indica dónde se encuentra el animal.</span>
+        </div>
+        <div class="stack">
+          <button class="btn btn--primary" type="submit">Guardar reporte</button>
+          <button class="btn btn--secondary" type="reset">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tarjetas -->
+    <section class="section" id="tarjetas">
+      <h2 class="section__title">Tarjetas de animales</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card__body">
+            <h3 class="card__title">Luna</h3>
+            <p class="card__meta">Perro mestizo · Portoviejo</p>
+            <span class="badge badge--high">Urgencia alta</span>
+            <p class="mt-2">Encontrada con una pata herida cerca del mercado.</p>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--primary" type="button">Asignar rescatista</button>
+            <button class="btn btn--secondary" type="button">Detalle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__body">
+            <h3 class="card__title">Michi</h3>
+            <p class="card__meta">Gato siamés · Manta</p>
+            <span class="badge badge--medium">Urgencia media</span>
+            <p class="mt-2">Atrapado en un tejado, sin heridas visibles.</p>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--primary" type="button">Asignar rescatista</button>
+            <button class="btn btn--secondary" type="button">Detalle</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__body">
+            <h3 class="card__title">Rocky</h3>
+            <p class="card__meta">Perro labrador · Montecristi</p>
+            <span class="badge badge--low">Urgencia baja</span>
+            <p class="mt-2">Extraviado, con collar. Se busca al dueño.</p>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--secondary" type="button">Detalle</button>
+            <button class="btn btn--danger" type="button">Cerrar caso</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Badges -->
+    <section class="section" id="badges">
+      <h2 class="section__title">Badges de urgencia y estado</h2>
+      <div class="stack">
+        <span class="badge badge--high">Alta</span>
+        <span class="badge badge--medium">Media</span>
+        <span class="badge badge--low">Baja</span>
+        <span class="badge badge--info">En proceso</span>
+        <span class="badge badge--low">Rescatado</span>
+      </div>
+    </section>
+
+    <!-- Tabla (integración con Help Desk) -->
+    <section class="section" id="tabla">
+      <h2 class="section__title">Tabla de rescates</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">Listado de rescates reportados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Animal</th>
+              <th scope="col">Urgencia</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>R-001</td><td>Luna</td><td><span class="badge badge--high">Alta</span></td><td>En proceso</td></tr>
+            <tr><td>R-002</td><td>Michi</td><td><span class="badge badge--medium">Media</span></td><td>Pendiente</td></tr>
+            <tr><td>R-003</td><td>Rocky</td><td><span class="badge badge--low">Baja</span></td><td>Rescatado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="navbar">
+    <div class="container navbar__inner">
+      <p>© 2026 Control de Rescate · UI Kit</p>
+    </div>
+  </footer>
+</body>
+</html>
